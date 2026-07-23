@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="000-create-schema-orderflow" author="codex">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*)
+                FROM information_schema.schemata
+                WHERE schema_name = 'orderflow'
+            </sqlCheck>
+        </preConditions>
+
+        <sql><![CDATA[
+            CREATE SCHEMA orderflow
+        ]]></sql>
+    </changeSet>
+
+    <include file="db/changelog/001-create-orders.xml" relativeToChangelogFile="false"/>
+    <changeSet id="001-post-include-orders" author="codex">
+        <comment>Order schema changelog included.</comment>
+    </changeSet>
+
+    <include file="db/changelog/002-create-order-items.xml" relativeToChangelogFile="false"/>
+    <changeSet id="002-post-include-order-items" author="codex">
+        <comment>Order items changelog included.</comment>
+    </changeSet>
+
+    <include file="db/changelog/003-create-outbox-events.xml" relativeToChangelogFile="false"/>
+    <changeSet id="003-post-include-outbox-events" author="codex">
+        <comment>Outbox events changelog included.</comment>
+    </changeSet>
+</databaseChangeLog>
