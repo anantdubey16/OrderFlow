@@ -522,6 +522,162 @@ Acceptance Criteria:
 
 ---
 
+## Epic 10: CI/CD Pipeline and Deployment
+
+### Feature 10.1: GitHub Actions setup
+
+#### Story 10.1.1 - Design CI/CD pipeline architecture
+As a DevOps engineer, I want a CI/CD pipeline architecture so that the deployment strategy is clear and scalable.
+
+Acceptance Criteria:
+- CI/CD flow is documented (build → test → deploy stages)
+- Pipeline supports multiple environments (dev, staging, production)
+- Pipeline is triggered on push to main/develop branches
+- Rollback strategy is defined
+
+#### Story 10.1.2 - Create GitHub Actions workflows directory
+As a developer, I want a workflows directory structure so that CI/CD configurations are organized and maintainable.
+
+Acceptance Criteria:
+- `.github/workflows/` directory exists
+- Separate workflow files for build, test, and deploy stages
+- Workflow files are version controlled and documented
+
+### Feature 10.2: Automated build and test
+
+#### Story 10.2.1 - Implement unit test workflow
+As a developer, I want automated unit tests so that code quality is verified on every commit.
+
+Acceptance Criteria:
+- GitHub Actions workflow runs on push and pull requests
+- All services (7 microservices) run their unit tests
+- Test reports are generated and published
+- Workflow fails if tests fail
+
+#### Story 10.2.2 - Implement code quality checks
+As a developer, I want automated code quality scanning so that code standards are maintained.
+
+Acceptance Criteria:
+- Linting checks (CheckStyle/SpotBugs for Java) run for each service
+- Code coverage reports are generated
+- Quality gates are enforced
+- Workflow fails if code quality thresholds are not met
+
+#### Story 10.2.3 - Implement integration tests
+As a developer, I want automated integration tests so that service interactions are validated.
+
+Acceptance Criteria:
+- Integration test workflow runs against local Docker containers
+- PostgreSQL and Kafka containers are provisioned in CI
+- End-to-end order flow is tested (create order → trigger downstream services)
+- Test results are published
+
+#### Story 10.2.4 - Add build step for all services
+As a developer, I want automated builds so that artifacts are created and validated.
+
+Acceptance Criteria:
+- Maven/Gradle builds all services
+- Artifacts (JARs) are cached for faster builds
+- Build warnings are reported
+- Workflow fails on build errors
+
+### Feature 10.3: Docker and container registry
+
+#### Story 10.3.1 - Create Dockerfiles for all services
+As a DevOps engineer, I want Dockerfiles for each service so that containers can be built and deployed consistently.
+
+Acceptance Criteria:
+- Dockerfile exists for each of the 7 microservices
+- Base images are optimized (Alpine/slim variants)
+- Multi-stage builds are used to minimize image size
+- Health checks are defined
+
+#### Story 10.3.2 - Implement Docker image build and push
+As a DevOps engineer, I want automated Docker image building so that container images are created and published.
+
+Acceptance Criteria:
+- GitHub Actions builds Docker images for each service on release
+- Images are tagged with commit SHA and version number
+- Images are pushed to a container registry (Docker Hub / GitHub Container Registry)
+- Build secrets are managed securely
+
+#### Story 10.3.3 - Implement Docker Compose for CI
+As a developer, I want Docker Compose for CI/CD so that services can be tested together locally.
+
+Acceptance Criteria:
+- `docker-compose.ci.yml` exists with all services
+- All dependencies (PostgreSQL, Kafka, Prometheus, Grafana) are included
+- Images are pulled from the container registry
+- Services start in correct order with health checks
+
+### Feature 10.4: Deployment automation
+
+#### Story 10.4.1 - Implement staging deployment workflow
+As a DevOps engineer, I want automated staging deployment so that releases can be tested before production.
+
+Acceptance Criteria:
+- GitHub Actions workflow deploys to staging on release branch
+- Environment variables are configured for staging
+- Health checks verify deployment success
+- Rollback script is available
+
+#### Story 10.4.2 - Implement production deployment workflow
+As a DevOps engineer, I want controlled production deployment so that releases are safe and traceable.
+
+Acceptance Criteria:
+- GitHub Actions workflow deploys to production on tag push
+- Manual approval is required before production deployment
+- Deployment is logged and audited
+- Health checks verify deployment success
+
+#### Story 10.4.3 - Add environment configuration management
+As a DevOps engineer, I want centralized environment management so that configurations are consistent across environments.
+
+Acceptance Criteria:
+- Environment variables are managed in GitHub Secrets
+- Different configs for dev, staging, and production
+- Secrets are rotated and secured
+
+### Feature 10.5: Monitoring and notifications
+
+#### Story 10.5.1 - Add workflow status notifications
+As a developer, I want notifications so that I am informed of build and deployment status.
+
+Acceptance Criteria:
+- Slack notifications on workflow success/failure
+- Email notifications to maintainers on production deployment
+- Notification includes commit author and details
+
+#### Story 10.5.2 - Add deployment status dashboard
+As an operator, I want a dashboard so that I can monitor deployment status across environments.
+
+Acceptance Criteria:
+- GitHub Actions workflow summary is visible
+- Deployment status is tracked by environment
+- Historical deployment logs are available for audit
+
+### Feature 10.6: Security and compliance
+
+#### Story 10.6.1 - Implement security scanning
+As a DevOps engineer, I want security scanning so that vulnerabilities are detected early.
+
+Acceptance Criteria:
+- Dependency vulnerability scanning runs on all services
+- SAST (Static Application Security Testing) is integrated
+- Container image scanning detects vulnerabilities
+- Workflow fails on high-severity vulnerabilities
+
+#### Story 10.6.2 - Add branch protection and approval workflow
+As a product owner, I want governance so that code changes are reviewed before merge.
+
+Acceptance Criteria:
+- Main branch requires pull request reviews
+- CI workflow must pass before merge
+- Deployment requires manual approval
+- Audit trail is maintained
+
+---
+
 ## Suggested MVP Release Slice
 
 If you want to start small and ship value quickly, the first release slice should be:
