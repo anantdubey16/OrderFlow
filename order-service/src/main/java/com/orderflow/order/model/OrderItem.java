@@ -59,6 +59,15 @@ public class OrderItem {
     }
 
     /**
+     * Returns the item identifier.
+     *
+     * @return identifier
+     */
+    public Long getId() {
+        return id;
+    }
+
+    /**
      * Links the item to its parent order.
      *
      * @param order parent order
