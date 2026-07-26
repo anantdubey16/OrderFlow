@@ -1,0 +1,11 @@
+name: Deploy to Dev
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Dev Environment
+        run: echo "Deploying to Dev..."
