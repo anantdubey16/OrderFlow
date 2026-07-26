@@ -1,4 +1,4 @@
-package com.orderflow.order.domain;
+package com.orderflow.order.model;
 
 /**
  * Lifecycle states for an order.

@@ -1,6 +1,6 @@
 package com.orderflow.order.repository;
 
-import com.orderflow.order.domain.OutboxEvent;
+import com.orderflow.order.model.OutboxEvent;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
