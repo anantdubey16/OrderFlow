@@ -1,4 +1,4 @@
-package com.orderflow.order.domain;
+package com.orderflow.order.model;
 
 /**
  * Processing status for outbox events.

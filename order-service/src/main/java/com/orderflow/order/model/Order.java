@@ -1,4 +1,4 @@
-package com.orderflow.order.domain;
+package com.orderflow.order.model;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
