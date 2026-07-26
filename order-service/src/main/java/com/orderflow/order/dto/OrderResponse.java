@@ -1,6 +1,6 @@
 package com.orderflow.order.dto;
 
-import com.orderflow.order.domain.OrderStatus;
+import com.orderflow.order.model.OrderStatus;
 import java.math.BigDecimal;
 import java.util.List;
 

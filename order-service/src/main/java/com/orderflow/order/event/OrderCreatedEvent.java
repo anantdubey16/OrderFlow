@@ -1,7 +1,7 @@
 package com.orderflow.order.event;
 
 import com.orderflow.order.dto.OrderItemResponse;
-import com.orderflow.order.domain.OrderStatus;
+import com.orderflow.order.model.OrderStatus;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;

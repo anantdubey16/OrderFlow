@@ -130,4 +130,22 @@ public class Order {
     public List<OrderItem> getItems() {
         return items;
     }
+
+    /**
+     * Returns when this order was created.
+     *
+     * @return creation timestamp
+     */
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    /**
+     * Returns when this order was last updated.
+     *
+     * @return update timestamp
+     */
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
 }

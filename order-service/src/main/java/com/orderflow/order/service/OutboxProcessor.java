@@ -1,7 +1,7 @@
 package com.orderflow.order.service;
 
-import com.orderflow.order.domain.OutboxEvent;
-import com.orderflow.order.domain.OutboxStatus;
+import com.orderflow.order.model.OutboxEvent;
+import com.orderflow.order.model.OutboxStatus;
 import com.orderflow.order.repository.OutboxEventRepository;
 import java.util.List;
 import org.springframework.scheduling.annotation.Scheduled;
