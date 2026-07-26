@@ -1,0 +1,32 @@
+name: Release Build
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: Build and package release artifacts
+        run: mvn -B clean package -DskipTests --file pom.xml
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: orderflow-release-${{ github.ref_name }}
+          path: |
+            api-gateway/target/*.jar
+            order-service/target/*.jar
+            inventory-service/target/*.jar
+            payment-service/target/*.jar
+            shipping-service/target/*.jar
+            notification-service/target/*.jar
+            audit-service/target/*.jar
